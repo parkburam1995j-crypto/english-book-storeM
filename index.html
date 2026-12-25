@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Power Of The Mind</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Vazirmatn:wght@400;500;700&display=swap');
+
+:root{
+ --bg:#100918;
+ --purple:#713d91;
+ --light:#c18be8;
+ --gold:#d8b27b;
+ --cream:#f4e8d9;
+ --panel:#21142d;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--cream);
+ font-family:'Playfair Display',serif;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:20px 6%;border-bottom:1px solid #ffffff18;
+ position:sticky;top:0;background:#100918ed;
+ z-index:10;gap:15px;
+}
+.logo{font-size:21px;color:var(--gold);line-height:1.2}
+.logo small{display:block;font-size:10px;letter-spacing:4px}
+nav{display:flex;gap:25px;align-items:center}
+nav a{color:var(--cream);text-decoration:none;font-size:14px}
+nav a:hover{color:var(--light)}
+.controls{display:flex;gap:12px;align-items:center}
+select{
+ background:var(--panel);color:white;border:1px solid #72517f;
+ padding:9px;border-radius:20px;
+}
+.iconbtn{
+ background:transparent;color:var(--gold);
+ border:1px solid #72517f;border-radius:50%;
+ width:39px;height:39px;font-size:17px;
+}
+.hero{
+ min-height:440px;padding:70px 7%;
+ display:flex;align-items:center;
+ background:
+ radial-gradient(ellipse at 75% 55%,#62347c88,transparent 45%),
+ radial-gradient(ellipse at 90% 15%,#a36acb33,transparent 35%),
+ linear-gradient(120deg,#100918,#21102f 70%,#100918);
+ position:relative;overflow:hidden;
+}
+.hero:after{
+ content:"✦";position:absolute;right:13%;top:12%;
+ color:var(--gold);font-size:90px;opacity:.5;
+}
+.hero-content{max-width:510px;position:relative;z-index:1}
+.eyebrow{letter-spacing:5px;color:var(--light);font-size:11px}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.08;margin:20px 0}
+h1 span{color:var(--light)}
+.hero p{font-size:18px;color:#d4c2d9;font-style:italic}
+.primary{
+ background:transparent;border:1px solid var(--gold);
+ color:var(--cream);padding:13px 25px;border-radius:30px;
+ margin-top:17px;transition:.3s;
+}
+.primary:hover{background:var(--gold);color:#160e19}
+.hero-art{
+ position:absolute;right:7%;width:36%;height:280px;
+ border:2px solid #c18be866;border-radius:48% 48% 12% 12%;
+ background:linear-gradient(140deg,#56316b,#1a1025);
+ box-shadow:0 0 70px #8f53ad44,inset 0 0 40px #d5a5ed22;
+ display:flex;align-items:center;justify-content:center;
+}
+.hero-art:before,.hero-art:after{
+ content:"";position:absolute;border:1px solid var(--gold);
+ border-radius:50%;width:110%;height:75%;
+}
+.hero-art:after{width:85%;height:110%;transform:rotate(35deg)}
+.art-book{font-size:100px;color:var(--gold);z-index:1}
+.section{padding:55px 6%}
+.section-title{text-align:center;margin-bottom:32px}
+.section-title h2{font-size:32px;font-weight:400;margin:8px}
+.section-title p{color:#b99ac9;font-size:13px}
+.shelf{
+ background:linear-gradient(120deg,#261632,#170e20);
+ padding:35px 20px 25px;border-radius:15px;
+ border:1px solid #9a6db255;
+ box-shadow:0 15px 50px #0008;
+}
+.books{
+ display:flex;justify-content:center;align-items:end;
+ flex-wrap:wrap;gap:22px;padding:15px 0 25px;
+ border-bottom:12px solid #67427a;
+ border-radius:5px;
+ box-shadow:0 12px 18px -10px var(--gold);
+}
+.book{
+ width:125px;height:195px;border:0;
+ position:relative;display:flex;flex-direction:column;
+ justify-content:space-between;align-items:center;
+ padding:18px 10px;color:white;
+ box-shadow:5px 5px 12px #0009;
+ transition:.3s;overflow:hidden;
+}
+.book:hover{transform:translateY(-13px) rotate(-2deg)}
+.book:before{
+ content:"";position:absolute;left:5px;top:0;bottom:0;
+ width:4px;background:#ffffff35;
+}
+.book strong{font-size:17px;z-index:1}
+.book small{font-size:9px;letter-spacing:2px;z-index:1}
+.book .symbol{font-size:43px;z-index:1}
+.cover1{background:linear-gradient(145deg,#502b6c,#160e27)}
+.cover2{background:linear-gradient(145deg,#29205d,#7753a5)}
+.cover3{background:linear-gradient(145deg,#59304b,#a05d84)}
+.cover4{background:linear-gradient(145deg,#1e3448,#426d83)}
+.cover5{background:linear-gradient(145deg,#754d26,#c49b58)}
+.cover6{background:linear-gradient(145deg,#302342,#76538d)}
+.categories{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:14px;margin-top:35px;
+}
+.category{
+ background:#24152f;border:1px solid #67427a;
+ color:var(--cream);padding:20px 10px;
+ border-radius:12px;text-align:center;
+}
+.category:hover,.category.active{
+ background:#58366d;border-color:var(--gold);
+}
+.category span{display:block;font-size:27px;margin-bottom:8px}
+.category small{color:#c9b3d5}
+.searchbar{
+ display:flex;max-width:440px;margin:0 auto 30px;
+ border:1px solid #76518c;border-radius:30px;overflow:hidden;
+}
+.searchbar input{
+ flex:1;min-width:0;background:#21142d;color:white;
+ padding:13px 18px;border:0;outline:none;
+}
+.searchbar button{
+ background:#67427a;color:white;border:0;padding:0 20px;
+}
+.benefits{
+ display:flex;justify-content:center;flex-wrap:wrap;
+ gap:30px;padding:23px 10px;color:#d8b27b;
+ border-top:1px solid #ffffff20;
+ border-bottom:1px solid #ffffff20;font-size:13px;
+}
+.about{
+ text-align:center;background:#1a1023;
+ padding:55px 10%;line-height:2;
+}
+.about p{color:#cbbbd2;max-width:650px;margin:auto}
+footer{
+ text-align:center;padding:30px;color:#ad91bb;
+ font-size:12px;border-top:1px solid #ffffff18;
+}
+.modal{
+ display:none;position:fixed;inset:0;background:#000c;
+ z-index:30;align-items:center;justify-content:center;padding:20px;
+}
+.modal.show{display:flex}
+.modal-content{
+ width:min(440px,100%);background:#24152f;
+ border:1px solid var(--gold);border-radius:16px;
+ padding:28px;text-align:center;position:relative;
+}
+.modal-cover{
+ width:120px;height:165px;margin:10px auto 20px;
+ display:flex;align-items:center;justify-content:center;
+ font-size:55px;box-shadow:5px 5px 20px #0008;
+}
+.close{
+ position:absolute;right:15px;top:12px;
+ background:none;color:white;border:0;font-size:25px;
+}
+.modal-content p{color:#cdbbd5;line-height:1.7}
+.cart-list{text-align:left;line-height:2;color:#eee}
+.cart-total{color:var(--gold);font-size:18px}
+@media(max-width:700px){
+ header{padding:13px 4%;flex-wrap:wrap}
+ nav{order:3;width:100%;justify-content:center;gap:17px}
+ nav a{font-size:12px}
+ .logo{font-size:17px}
+ .hero{min-height:380px;padding:55px 7%}
+ .hero-art{right:-15%;width:65%;opacity:.3}
+ .hero-content{max-width:100%}
+ .categories{grid-template-columns:repeat(2,1fr)}
+ .book{width:100px;height:165px}
+ .books{gap:13px}
+ .benefits{gap:15px;font-size:11px}
+}
+body.fa{font-family:'Vazirmatn',sans-serif;direction:rtl}
+body.fa header,body.fa nav,body.fa .controls{direction:rtl}
+body.fa .hero-content,body.fa .about{text-align:right}
+body.fa .modal-content{direction:rtl}
+body.fa .cart-list{text-align:right}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">✧ The Power <small>OF THE MIND</small></div>
+ <nav>
+  <a href="#home" data-en="Home" data-fa="خانه">Home</a>
+  <a href="#books" data-en="Books" data-fa="کتاب‌ها">Books</a>
+  <a href="#about" data-en="About Us" data-fa="درباره ما">About Us</a>
+  <a href="#contact" data-en="Contact" data-fa="تماس">Contact</a>
+ </nav>
+ <div class="controls">
+  <select id="language" aria-label="Language">
+   <option value="en">EN</option>
+   <option value="fa">FA</option>
+  </select>
+  <button class="iconbtn" onclick="showCart()" aria-label="Shopping cart">🛒</button>
+  <span id="cartCount">0</span>
+ </div>
+</header>
+
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">BOOKS · KNOWLEDGE · FREEDOM</div>
+  <h1>The Power<br>of The <span>Mind</span></h1>
+  <p data-en="A journey through books, into a deeper you."
+     data-fa="سفری میان کتاب‌ها، به سوی شناختی عمیق‌تر از خودت.">
+   A journey through books, into a deeper you.
+  </p>
+  <button class="primary" onclick="document.getElementById('books').scrollIntoView({behavior:'smooth'})"
+   data-en="Explore Our Books →" data-fa="دیدن کتاب‌ها ←">
+   Explore Our Books →
+  </button>
+ </div>
+ <div class="hero-art"><div class="art-book">♧</div></div>
+</section>
+
+<div class="benefits">
+ <span>✧ Worldwide Shipping</span>
+ <span>♧ Multiple Languages</span>
+ <span>◇ Secure Shopping</span>
+ <span>✦ Discover New Worlds</span>
+</div>
+
+<section class="section" id="books">
+ <div class="section-title">
+  <div class="eyebrow">OUR COLLECTION</div>
+  <h2 data-en="The Book Gallery" data-fa="گالری کتاب‌ها">The Book Gallery</h2>
+  <p data-en="Every book opens a new world."
+     data-fa="هر کتاب، دری به سوی دنیایی تازه است.">
+   Every book opens a new world.
+  </p>
+ </div>
+
+ <div class="searchbar">
+  <input id="search" placeholder="Search for a book..." oninput="renderBooks()">
+  <button onclick="renderBooks()">⌕</button>
+ </div>
+
+ <div class="categories" id="categories">
+  <button class="category active" onclick="filterBooks('All',this)"><span>✧</span>All Books</button>
+  <button class="category" onclick="filterBooks('Psychology',this)"><span>☯</span>Psychology</button>
+  <button class="category" onclick="filterBooks('Fiction',this)"><span>♧</span>Fiction</button>
+  <button class="category" onclick="filterBooks('Self-help',this)"><span>✦</span>Self-help</button>
+ </div>
+
+ <div class="section-title" style="margin-top:50px">
+  <h2>✧ The Living Shelf ✧</h2>
+  <p>Choose a book and discover its story.</p>
+ </div>
+
+ <div class="shelf">
+  <div class="books" id="bookShelf"></div>
+ </div>
+ <p style="text-align:center;color:#aa8db9;font-size:12px;margin-top:20px">
+  Click on any book to discover more.
+ </p>
+</section>
+
+<section class="about" id="about">
+ <div class="eyebrow">OUR STORY</div>
+ <h2>The Power Of The Mind</h2>
+ <p>
+  We believe every book is a doorway to knowledge,
+  imagination and discovery. Explore our collection
+  and find the next chapter of your journey.
+ </p>
+</section>
+
+<footer id="contact">
+ <div style="color:#d8b27b;font-size:20px">The Power Of The Mind</div>
+ <p>Books · Knowledge · Freedom</p>
+ <p>Contact: [Your business email]</p>
+ <p>© 2026 The Power Of The Mind</p>
+</footer>
+
+<div class="modal" id="bookModal" onclick="if(event.target===this)closeModal()">
+ <div class="modal-content">
+  <button class="close" onclick="closeModal()">×</button>
+  <div id="modalCover" class="modal-cover"></div>
+  <h2 id="modalTitle"></h2>
+  <p id="modalCategory"></p>
+  <p id="modalDescription"></p>
+  <h3 id="modalPrice" style="color:var(--gold)"></h3>
+  <button class="primary" id="addButton" onclick="addToCart()">
+   Add to Cart
+  </button>
+ </div>
+</div>
+
+<div class="modal" id="cartModal" onclick="if(event.target===this)closeCart()">
+ <div class="modal-content">
+  <button class="close" onclick="closeCart()">×</button>
+  <h2>Shopping Cart</h2>
+  <div class="cart-list" id="cartItems"></div>
+  <p class="cart-total" id="cartTotal"></p>
+  <button class="primary" onclick="closeCart()">Continue Shopping</button>
+ </div>
+</div>
+
+<script>
+const books=[
+ {id:1,title:"The Quiet Mind",category:"Psychology",price:12.50,cover:"cover1",symbol:"☯",description:"A journey into thoughts, emotions and the hidden world of the human mind."},
+ {id:2,title:"The Violet Hour",category:"Fiction",price:15.00,cover:"cover2",symbol:"✿",description:"A mysterious story about imagination, memories and unexpected discoveries."},
+ {id:3,title:"Beyond The Self",category:"Self-help",price:13.00,cover:"cover3",symbol:"✧",description:"Explore new perspectives and discover the possibilities within yourself."},
+ {id:4,title:"The Human Puzzle",category:"Psychology",price:18.00,cover:"cover4",symbol:"♧",description:"An introduction to the fascinating complexity of human behaviour."},
+ {id:5,title:"Golden Chapters",category:"Fiction",price:11.00,cover:"cover5",symbol:"❋",description:"A collection of stories about hope, change and new beginnings."},
+ {id:6,title:"Mindful Moments",category:"Self-help",price:14.00,cover:"cover6",symbol:"✦",description:"Thoughtful ideas for understanding yourself and everyday life."}
+];
+
+let activeCategory="All";
+let selectedBook=null;
+let cart=[];
+
+function renderBooks(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const filtered=books.filter(b=>
+  (activeCategory==="All"||b.category===activeCategory)&&
+  b.title.toLowerCase().includes(query)
+ );
+ const shelf=document.getElementById("bookShelf");
+ shelf.innerHTML="";
+ filtered.forEach(book=>{
+  const button=document.createElement("button");
+  button.className="book "+book.cover;
+  button.innerHTML=`<small>THE POWER</small><span class="symbol">${book.symbol}</span><strong>${book.title}</strong><small>${book.category}</small>`;
+  button.setAttribute("aria-label","View "+book.title);
+  button.onclick=()=>openBook(book.id);
+  shelf.appendChild(button);
+ });
+ if(!filtered.length){
+  shelf.innerHTML='<p style="padding:25px">No books found.</p>';
+ }
+}
+
+function filterBooks(category,button){
+ activeCategory=category;
+ document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ renderBooks();
+}
+
+function openBook(id){
+ selectedBook=books.find(b=>b.id===id);
+ document.getElementById("modalTitle").textContent=selectedBook.title;
+ document.getElementById("modalCategory").textContent=selectedBook.category;
+ document.getElementById("modalDescription").textContent=selectedBook.description;
+ document.getElementById("modalPrice").textContent="$"+selectedBook.price.toFixed(2);
+ const cover=document.getElementById("modalCover");
+ cover.className="modal-cover "+selectedBook.cover;
+ cover.textContent=selectedBook.symbol;
+ document.getElementById("bookModal").classList.add("show");
+}
+
+function closeModal(){
+ document.getElementById("bookModal").classList.remove("show");
+}
+
+function addToCart(){
+ if(!selectedBook)return;
+ cart.push(selectedBook);
+ document.getElementById("cartCount").textContent=cart.length;
+ closeModal();
+}
+
+function showCart(){
+ const items=document.getElementById("cartItems");
+ items.innerHTML="";
+ if(cart.length===0){
+  items.textContent="Your cart is empty.";
+ }else{
+  cart.forEach((book,index)=>{
+   const line=document.createElement("div");
+   line.textContent=book.title+" — $"+book.price.toFixed(2);
+   items.appendChild(line);
+  });
+ }
+ const total=cart.reduce((sum,b)=>sum+b.price,0);
+ document.getElementById("cartTotal").textContent="Total: $"+total.toFixed(2);
+ document.getElementById("cartModal").classList.add("show");
+}
+
+function closeCart(){
+ document.getElementById("cartModal").classList.remove("show");
+}
+
+document.getElementById("language").addEventListener("change",function(){
+ const fa=this.value==="fa";
+ document.body.classList.toggle("fa",fa);
+ document.documentElement.lang=fa?"fa":"en";
+ document.querySelectorAll("[data-en]").forEach(el=>{
+  el.textContent=fa?el.dataset.fa:el.dataset.en;
+ });
+ document.getElementById("search").placeholder=fa?"جست‌وجوی کتاب...":"Search for a book...";
+});
+
+renderBooks();
+</script>
+</body>
+</html>
+<img src="assets/book-1.jpg" alt="Book 1">
+<img src="assets/book-2.jpg" alt="Book 2">
+<img src="assets/book-3.jpg" alt="Book 3">
